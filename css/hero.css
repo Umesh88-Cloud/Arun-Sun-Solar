@@ -1,0 +1,575 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap");
+
+/* =========================================
+   SWID-INSPIRED STATIC HERO
+   Home data preserved; hero controls refined.
+========================================= */
+
+.hero-about-stage {
+    position: relative;
+    width: 100%;
+    isolation: isolate;
+}
+
+.hero {
+    position: relative;
+    top: 0;
+    z-index: 1;
+    width: 100%;
+    /* Desktop hero fits exactly inside the viewport. */
+    height: min(100svh, 56.25vw);
+    min-height: 0;
+    overflow: hidden;
+    color: #ffffff;
+}
+
+.hero-image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+.hero-image img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    /* Fill the hero edge-to-edge without cropping the source image. */
+    object-fit: fill;
+    object-position: center center;
+    transform: none;
+    animation: heroImageReveal 1.2s cubic-bezier(.22,1,.36,1) both;
+}
+
+@keyframes heroImageReveal {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background:
+        linear-gradient(90deg, rgba(0,0,0,.20) 0%, rgba(0,0,0,.08) 48%, rgba(0,0,0,.02) 100%),
+        linear-gradient(180deg, rgba(0,0,0,.10) 0%, rgba(0,0,0,.00) 46%, rgba(0,0,0,.48) 100%);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    width: min(90%, 1450px);
+    max-width: 1450px;
+    height: 100%;
+    margin: 0 auto;
+    padding: 150px 0 44px;
+    box-sizing: border-box;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(280px, 360px);
+    grid-template-rows: 1fr auto;
+    column-gap: clamp(50px, 7vw, 110px);
+    align-items: start;
+}
+
+.hero-copy-left {
+    align-self: start;
+    max-width: 780px;
+}
+
+.hero-title {
+    max-width: 720px;
+    margin: 0;
+    font-family: "Aktiv Grotesk", Verdana, sans-serif;
+    font-size: clamp(48px, 4.35vw, 72px);
+    line-height: 1.04;
+    letter-spacing: -.055em;
+    font-weight: 400;
+    text-wrap: balance;
+}
+
+.hero-description {
+    align-self: start;
+    max-width: 360px;
+    margin: 8px 0 0;
+    grid-column: 2;
+    justify-self: end;
+    font-family: "Aktiv Grotesk", Verdana, sans-serif;
+    font-size: clamp(16px, 1.2vw, 20px);
+    line-height: 1.38;
+    font-weight: 400;
+    letter-spacing: -.025em;
+    color: rgba(255,255,255,.96);
+}
+
+/* Buttons intentionally removed from the hero. */
+.hero-buttons,
+.hero-btn {
+    display: none !important;
+}
+
+.hero-stats {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 34px;
+    grid-column: auto;
+    align-self: auto;
+    width: 100%;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    padding-top: 25px;
+    border-top: 1px solid rgba(255,255,255,.55);
+}
+
+.hero-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    min-width: 0;
+    padding: 0 30px;
+    border-right: 1px solid rgba(255,255,255,.45);
+}
+
+.hero-stat:first-child {
+    padding-left: 0;
+}
+
+.hero-stat:last-child {
+    padding-right: 0;
+    border-right: 0;
+}
+
+.hero-stat strong {
+    font-family: "Aktiv Grotesk", Verdana, sans-serif;
+    font-size: clamp(36px, 3vw, 50px);
+    line-height: .95;
+    font-weight: 400;
+    letter-spacing: -.05em;
+    white-space: nowrap;
+}
+
+.hero-stat span {
+    font-family: "Aktiv Grotesk", Verdana, sans-serif;
+    font-size: 15px;
+    line-height: 1.35;
+    font-weight: 400;
+    color: rgba(255,255,255,.94);
+}
+
+.hero-copy-left,
+.hero-description,
+.hero-stats {
+    opacity: 0;
+    transform: translateY(26px);
+    animation: heroContentReveal .9s cubic-bezier(.22,1,.36,1) forwards;
+}
+
+.hero-copy-left { animation-delay: .18s; }
+.hero-description { animation-delay: .34s; }
+.hero-stats { animation-delay: .52s; }
+
+@keyframes heroContentReveal {
+    from { opacity: 0; transform: translateY(26px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.stat-number {
+    font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 1100px) {
+    .hero-content {
+        width: 90%;
+        column-gap: 45px;
+        grid-template-columns: minmax(0, 1fr) minmax(220px, 290px);
+        padding-top: 145px;
+    }
+
+    .hero-title {
+        font-size: clamp(46px, 5vw, 64px);
+    }
+
+    .hero-description {
+        max-width: 320px;
+        font-size: clamp(16px, 1.7vw, 20px);
+    }
+
+    .hero-stat {
+        padding: 0 22px;
+    }
+}
+
+@media (max-width: 900px) {
+    .hero {
+        height: auto;
+        min-height: 820px;
+    }
+
+    .hero-content {
+        padding: 128px 0 48px;
+        grid-template-columns: 1fr;
+        grid-template-rows: auto auto 1fr;
+        row-gap: 24px;
+    }
+
+    .hero-copy-left {
+        max-width: 700px;
+    }
+
+    .hero-description {
+        max-width: 420px;
+        margin-top: 0;
+    }
+
+    .hero-stats {
+        position: static;
+        width: 100%;
+    }
+}
+
+@media (max-width: 700px) {
+    .hero {
+        height: auto;
+        min-height: 860px;
+    }
+
+    .hero-overlay {
+        background:
+            linear-gradient(90deg, rgba(0,0,0,.34) 0%, rgba(0,0,0,.12) 100%),
+            linear-gradient(180deg, rgba(0,0,0,.16) 0%, rgba(0,0,0,.04) 42%, rgba(0,0,0,.55) 100%);
+    }
+
+    .hero-content {
+        width: 88%;
+        padding: 112px 0 38px;
+        row-gap: 22px;
+    }
+
+    .hero-title {
+        max-width: 600px;
+        font-size: clamp(43px, 11vw, 62px);
+        line-height: 1.02;
+    }
+
+    .hero-description {
+        max-width: 340px;
+        font-size: 17px;
+        line-height: 1.35;
+    }
+
+    .hero-stats {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 22px 0;
+        padding-top: 22px;
+    }
+
+    .hero-stat,
+    .hero-stat:first-child,
+    .hero-stat:last-child {
+        padding: 0 18px;
+        border-right: 1px solid rgba(255,255,255,.42);
+    }
+
+    .hero-stat:nth-child(2n) {
+        border-right: 0;
+    }
+
+    .hero-stat strong {
+        font-size: 38px;
+    }
+
+    .hero-stat span {
+        font-size: 13px;
+    }
+}
+
+@media (max-width: 450px) {
+    .hero {
+        min-height: 800px;
+    }
+
+    .hero-content {
+        width: 87%;
+        padding-top: 100px;
+    }
+
+    .hero-title {
+        font-size: clamp(39px, 12vw, 54px);
+    }
+
+    .hero-description {
+        font-size: 16px;
+    }
+
+    .hero-stat strong {
+        font-size: 34px;
+    }
+}
+
+/* =========================================================
+   FINAL CLEAN HERO
+   Clean source image + live website content overlay.
+   The source image itself contains no navbar, text, or stats.
+========================================================= */
+.hero-reference-mode {
+    position: relative;
+    width: 100%;
+    height: min(100svh, 56.25vw);
+    min-height: 720px;
+    overflow: hidden;
+    background: #2484d0;
+    color: #fff;
+}
+
+.hero-reference-mode .hero-reference-image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center center;
+    display: block;
+}
+
+.hero-reference-content {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    width: min(90%, 1450px);
+    margin: 0 auto;
+    pointer-events: none;
+}
+
+.hero-reference-copy {
+    position: absolute;
+    left: 0;
+    top: 22%;
+    max-width: 760px;
+}
+
+.hero-reference-title {
+    margin: 0;
+    font-family: "Aktiv Grotesk", Verdana, sans-serif;
+    font-size: clamp(48px, 4.35vw, 72px);
+    line-height: 1.04;
+    letter-spacing: -.055em;
+    font-weight: 400;
+    color: #fff;
+    text-wrap: balance;
+}
+
+.hero-reference-description {
+    position: absolute;
+    right: 0;
+    top: 23%;
+    width: min(360px, 30%);
+    margin: 0;
+    font-family: "Aktiv Grotesk", Verdana, sans-serif;
+    font-size: clamp(16px, 1.2vw, 20px);
+    line-height: 1.38;
+    font-weight: 400;
+    letter-spacing: -.025em;
+    color: rgba(255,255,255,.96);
+}
+
+.hero-reference-stats {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 34px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    padding-top: 25px;
+    border-top: 1px solid rgba(255,255,255,.55);
+}
+
+.hero-reference-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    min-width: 0;
+    padding: 0 30px;
+    border-right: 1px solid rgba(255,255,255,.45);
+}
+
+.hero-reference-stat:first-child {
+    padding-left: 0;
+}
+
+.hero-reference-stat:last-child {
+    padding-right: 0;
+    border-right: 0;
+}
+
+.hero-reference-stat strong {
+    font-family: "Aktiv Grotesk", Verdana, sans-serif;
+    font-size: clamp(36px, 3vw, 50px);
+    line-height: .95;
+    font-weight: 400;
+    letter-spacing: -.05em;
+    white-space: nowrap;
+}
+
+.hero-reference-stat span {
+    font-family: "Aktiv Grotesk", Verdana, sans-serif;
+    font-size: 15px;
+    line-height: 1.35;
+    font-weight: 400;
+    color: rgba(255,255,255,.94);
+}
+
+@media (max-width: 1100px) {
+    .hero-reference-copy {
+        top: 20%;
+    }
+
+    .hero-reference-title {
+        font-size: clamp(46px, 5vw, 64px);
+    }
+
+    .hero-reference-description {
+        top: 21%;
+        width: min(320px, 30%);
+        font-size: clamp(16px, 1.7vw, 20px);
+    }
+
+    .hero-reference-stat {
+        padding: 0 22px;
+    }
+}
+
+@media (max-width: 900px) {
+    .hero-reference-mode {
+        height: 100svh;
+        min-height: 650px;
+    }
+
+    .hero-reference-content {
+        width: 90%;
+    }
+
+    .hero-reference-copy {
+        top: 18%;
+    }
+
+    .hero-reference-title {
+        font-size: clamp(43px, 7vw, 60px);
+    }
+
+    .hero-reference-description {
+        top: 19%;
+        width: 300px;
+    }
+
+    .hero-reference-stats {
+        bottom: 28px;
+    }
+}
+
+@media (max-width: 700px) {
+    .hero-reference-mode {
+        height: auto;
+        min-height: 860px;
+    }
+
+    .hero-reference-content {
+        width: 88%;
+    }
+
+    .hero-reference-copy {
+        top: 14%;
+    }
+
+    .hero-reference-title {
+        max-width: 600px;
+        font-size: clamp(43px, 11vw, 62px);
+        line-height: 1.02;
+    }
+
+    .hero-reference-description {
+        left: 0;
+        right: auto;
+        top: 42%;
+        width: 340px;
+        font-size: 17px;
+        line-height: 1.35;
+    }
+
+    .hero-reference-stats {
+        left: 0;
+        right: 0;
+        bottom: 30px;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 22px 0;
+        padding-top: 22px;
+    }
+
+    .hero-reference-stat,
+    .hero-reference-stat:first-child,
+    .hero-reference-stat:last-child {
+        padding: 0 18px;
+        border-right: 1px solid rgba(255,255,255,.42);
+    }
+
+    .hero-reference-stat:nth-child(2n) {
+        border-right: 0;
+    }
+
+    .hero-reference-stat strong {
+        font-size: 38px;
+    }
+
+    .hero-reference-stat span {
+        font-size: 13px;
+    }
+}
+
+@media (max-width: 450px) {
+    .hero-reference-mode {
+        min-height: 800px;
+    }
+
+    .hero-reference-content {
+        width: 87%;
+    }
+
+    .hero-reference-copy {
+        top: 13%;
+    }
+
+    .hero-reference-title {
+        font-size: clamp(39px, 12vw, 54px);
+    }
+
+    .hero-reference-description {
+        top: 40%;
+        width: 300px;
+        font-size: 16px;
+    }
+
+    .hero-reference-stat strong {
+        font-size: 34px;
+    }
+}
+
+/* Section typography — Inter, applied only within this section. */
+.hero, .hero * {
+    font-family: "Aktiv Grotesk", Verdana, sans-serif;
+}
+
+/* SWID-style type hierarchy for this section. */
+.hero-title { font-family: "Aktiv Grotesk", Verdana, sans-serif; }
+.hero-description { font-family: "Aktiv Grotesk", Verdana, sans-serif; }
+.hero-stat strong { font-family: "Aktiv Grotesk", Verdana, sans-serif; }
+.hero-stat span { font-family: "Aktiv Grotesk", Verdana, sans-serif; }
+.hero-reference-title { font-family: "Aktiv Grotesk", Verdana, sans-serif; }
+.hero-reference-description { font-family: "Aktiv Grotesk", Verdana, sans-serif; }
+.hero-reference-stat strong { font-family: "Aktiv Grotesk", Verdana, sans-serif; }
+.hero-reference-stat span { font-family: "Aktiv Grotesk", Verdana, sans-serif; }
+
+/* Section-wise SWID-style body typography */
+.hero-description,
+.hero-reference-description { font-family: "Aktiv Grotesk", Verdana, sans-serif; font-weight: 400; letter-spacing: -0.01em; }
