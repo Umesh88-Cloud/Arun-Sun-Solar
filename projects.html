@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Projects | Arun Sun Solar</title>
+    <title>Arun Sun Solar </title>
+    <link rel="icon" type="image/png" href="images/arun-sun-solar-logo.jpg">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -25,14 +26,34 @@
             <a href="index.html#home" class="logo" aria-label="Arun Sun Solar Home">
                 <img src="images/arun-sun-solar-logo.jpg" alt="Arun Sun Solar - ISO 9001-2015 Certified Company">
             </a>
-            <nav class="nav-menu">
-                <a href="index.html#home">Home</a>
-                <a href="index.html#about">About</a>
-                <a href="index.html#services">Services</a>
-                <a href="projects.html" aria-current="page">Projects</a>
-                <a href="gallery.html">Gallery</a>
-                <a href="certificates.html">Certificates</a>
-            </nav>
+            <nav class="nav-menu" aria-label="Primary navigation">
+
+                    <a href="index.html#home">Home</a>
+
+                    <a href="about.html">About</a>
+
+                    <div class="nav-dropdown">
+                        <button class="nav-dropdown-trigger" type="button" aria-expanded="false" aria-haspopup="true">
+                            <span>Services</span>
+                            <span class="nav-dropdown-chevron" aria-hidden="true">⌄</span>
+                        </button>
+                        <div class="nav-dropdown-menu" role="menu">
+                            <a href="service-ground-mounted-work.html" role="menuitem">Solar Ground Mounted Work System</a>
+                            <a href="service-ground-mounting.html" role="menuitem">Solar Ground Mounting Services</a>
+                            <a href="service-overhead-electrical-lines.html" role="menuitem">Overhead Electrical Line Services</a>
+                            <a href="service-solar-civil-work.html" role="menuitem">Solar Civil Work Services</a>
+                        </div>
+                    </div>
+
+                    <a href="projects.html">Projects</a>
+
+                    <a href="gallery.html">Gallery</a>
+
+                    <a href="certificates.html">
+                        Certificates
+                    </a>
+
+                </nav>
                 <!-- MOBILE NAVIGATION TOGGLE -->
                 <button class="mobile-menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileNavigation">
                     <span></span>
